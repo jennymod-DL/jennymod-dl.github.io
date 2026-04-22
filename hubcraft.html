@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jenny Mod — Download</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #060a0f;
+      --panel: #0c1420;
+      --border: #1a3a5c;
+      --glow: #00d4ff;
+      --glow2: #00ff88;
+      --accent: #ff6b35;
+      --text: #c8dff0;
+      --dim: #4a7a9b;
+      --card: #0f1e2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridScroll 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
+    /* Scanline overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.15) 2px,
+        rgba(0,0,0,0.15) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: rgba(6,10,15,0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--glow);
+      text-shadow: 0 0 12px var(--glow);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      color: var(--dim);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--glow); text-shadow: 0 0 8px var(--glow); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%); top: -100px; left: -100px; animation: drift1 12s ease-in-out infinite alternate; }
+    .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,255,136,0.08), transparent 70%); bottom: -80px; right: -80px; animation: drift2 15s ease-in-out infinite alternate; }
+    .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,107,53,0.07), transparent 70%); top: 40%; left: 50%; animation: drift3 10s ease-in-out infinite alternate; }
+
+    @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(60px, 40px); } }
+    @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-40px, -60px); } }
+    @keyframes drift3 { from { transform: translate(-50%,-50%) scale(1); } to { transform: translate(-50%,-50%) scale(1.3); } }
+
+    .hero-badge {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--glow2);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,255,136,0.3);
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(28px, 6vw, 64px);
+      line-height: 1.4;
+      color: #fff;
+      text-shadow: 0 0 40px rgba(0,212,255,0.5), 0 0 80px rgba(0,212,255,0.2);
+      margin-bottom: 8px;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-title span { color: var(--glow); }
+
+    .hero-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 15px;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.25s ease both;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      opacity: 0.85;
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-bottom: 56px;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 20px;
+      color: var(--glow);
+      text-shadow: 0 0 16px var(--glow);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-cta {
+      animation: fadeUp 0.8s 0.55s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DOWNLOAD SECTION ─── */
+    #download {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(16px, 3vw, 28px);
+      color: #fff;
+      text-shadow: 0 0 20px rgba(0,212,255,0.3);
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .download-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .download-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--glow), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .download-card:hover {
+      border-color: rgba(0,212,255,0.4);
+      transform: translateY(-4px);
+    }
+
+    .download-card:hover::before { opacity: 1; }
+
+    .download-card.featured {
+      border-color: rgba(0,212,255,0.3);
+      background: linear-gradient(135deg, #0f1e2e, #0c1a28);
+    }
+
+    .download-card.featured::before { opacity: 0.6; }
+
+    .card-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .tag-latest { background: rgba(0,212,255,0.15); color: var(--glow); border: 1px solid rgba(0,212,255,0.3); }
+    .tag-beta { background: rgba(255,107,53,0.15); color: var(--accent); border: 1px solid rgba(255,107,53,0.3); }
+    .tag-legacy { background: rgba(74,122,155,0.15); color: var(--dim); border: 1px solid rgba(74,122,155,0.3); }
+
+    .card-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .card-version {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      color: var(--glow2);
+      margin-bottom: 16px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .meta-item {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-icon { font-size: 13px; }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+      opacity: 0.8;
+      margin-bottom: 28px;
+    }
+
+    .card-changelog {
+      background: rgba(0,0,0,0.3);
+      border-left: 2px solid var(--border);
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .changelog-title {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .changelog-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .changelog-list li {
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.7;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .changelog-list li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--glow2);
+    }
+
+    /* ─── DOWNLOAD BUTTON ─── */
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 24px;
+      background: transparent;
+      border: 1px solid var(--glow);
+      color: var(--glow);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-download::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--glow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+
+    .btn-download:hover::before { transform: scaleX(1); }
+    .btn-download:hover { color: #000; box-shadow: 0 0 24px rgba(0,212,255,0.4); }
+
+    .btn-download span, .btn-download svg { position: relative; z-index: 1; }
+
+    .btn-download.loading { pointer-events: none; opacity: 0.7; }
+    .btn-download.done { border-color: var(--glow2); color: var(--glow2); }
+    .btn-download.done::before { background: var(--glow2); }
+
+    .btn-download-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--dim);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+      margin-top: 10px;
+    }
+
+    .btn-download-secondary:hover { border-color: var(--dim); color: var(--text); }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-wrap {
+      height: 2px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 1px;
+      margin-top: 12px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .progress-wrap.active { opacity: 1; }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--glow), var(--glow2));
+      border-radius: 1px;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 8px var(--glow);
+    }
+
+    /* ─── FEATURES SECTION ─── */
+    #features {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .feature-card:hover { border-color: rgba(0,212,255,0.25); transform: translateY(-2px); }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    /* ─── REQUIREMENTS ─── */
+    #requirements {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .req-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+    }
+
+    .req-label { color: var(--dim); }
+    .req-value { color: var(--glow2); margin-left: auto; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--dim);
+    }
+
+    .footer-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--panel);
+      border: 1px solid var(--glow2);
+      color: var(--glow2);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      padding: 14px 24px;
+      border-radius: 2px;
+      z-index: 999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 24px rgba(0,255,136,0.2);
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ─── BIG DOWNLOAD BUTTON ─── */
+    .btn-hero-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      background: transparent;
+      border: 2px solid var(--glow);
+      color: var(--glow);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-hero-download::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(0,255,136,0.1));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-hero-download:hover {
+      box-shadow: 0 0 40px rgba(0,212,255,0.3), 0 0 80px rgba(0,212,255,0.1);
+    }
+
+    .btn-hero-download:hover::before { opacity: 1; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 24px; }
+      footer { padding: 32px 20px; }
+    }
+
+    /* ─── AGE GATE ─── */
+    #age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(4, 7, 12, 0.97);
+      backdrop-filter: blur(16px);
+      animation: gateIn 0.4s ease both;
+    }
+
+    @keyframes gateIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #age-gate.hiding {
+      animation: gateOut 0.5s ease forwards;
+    }
+
+    @keyframes gateOut {
+      from { opacity: 1; backdrop-filter: blur(16px); }
+      to { opacity: 0; backdrop-filter: blur(0px); }
+    }
+
+    .age-gate-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .age-gate-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .ag-orb1 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(0,212,255,0.1), transparent 70%); top: -80px; left: -80px; }
+    .ag-orb2 { width: 360px; height: 360px; background: radial-gradient(circle, rgba(255,107,53,0.08), transparent 70%); bottom: -80px; right: -80px; }
+
+    .age-gate-box {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 6px;
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(0,212,255,0.1), 0 0 120px rgba(0,0,0,0.8);
+      animation: boxIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes boxIn {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .age-gate-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 24px;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255,107,53,0.4)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(255,107,53,0.7)); }
+    }
+
+    .age-gate-warning {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,107,53,0.3);
+      background: rgba(255,107,53,0.07);
+      padding: 6px 14px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .age-gate-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(14px, 3vw, 20px);
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      text-shadow: 0 0 20px rgba(0,212,255,0.3);
+    }
+
+    .age-gate-desc {
+      font-size: 14px;
+      color: var(--dim);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .age-gate-desc strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .age-gate-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin-bottom: 32px;
+    }
+
+    .age-gate-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-age-yes {
+      width: 100%;
+      padding: 16px 24px;
+      background: transparent;
+      border: 1px solid var(--glow);
+      color: var(--glow);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-age-yes::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--glow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+
+    .btn-age-yes:hover::before { transform: scaleX(1); }
+    .btn-age-yes:hover { color: #000; box-shadow: 0 0 28px rgba(0,212,255,0.35); }
+    .btn-age-yes span { position: relative; z-index: 1; }
+
+    .btn-age-no {
+      width: 100%;
+      padding: 14px 24px;
+      background: transparent;
+      border: 1px solid rgba(255,107,53,0.35);
+      color: rgba(255,107,53,0.7);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+
+    .btn-age-no:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255,107,53,0.05);
+    }
+
+    .age-gate-legal {
+      margin-top: 24px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--dim);
+      opacity: 0.5;
+      line-height: 1.6;
+    }
+
+    /* Blur the page content while gate is open */
+    body.gated #site-content {
+      filter: blur(8px);
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AGE GATE -->
+  <div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-heading">
+    <div class="age-gate-bg"></div>
+    <div class="age-gate-orb ag-orb1"></div>
+    <div class="age-gate-orb ag-orb2"></div>
+    <div class="age-gate-box">
+      <span class="age-gate-icon">⚠️</span>
+      <div class="age-gate-warning">⬛ 18+ Content Warning</div>
+      <h2 class="age-gate-title" id="age-gate-heading">Age Verification<br>Required</h2>
+      <p class="age-gate-desc">
+        This mod page contains <strong>mature content</strong> including graphic violence, horror themes, and disturbing imagery not suitable for younger audiences.<br><br>
+        By entering, you confirm you are <strong>18 years of age or older</strong>.
+      </p>
+      <div class="age-gate-divider"></div>
+      <div class="age-gate-buttons">
+        <button class="btn-age-yes" onclick="ageVerify(true)">
+          <span>✓ &nbsp; Yes — I am 18 or older</span>
+        </button>
+        <button class="btn-age-no" onclick="ageVerify(false)">
+          ✗ &nbsp; No — I am under 18
+        </button>
+      </div>
+      <p class="age-gate-legal">By entering you agree to our terms of service.<br>Age verification is required by law in some regions.</p>
+    </div>
+  </div>
+
+  <!-- SITE CONTENT -->
+  <div id="site-content">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">❤️ Jenny Mod ❤️</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+
+    <div class="hero-badge">⚙️ Minecraft Java Edition Mod</div>
+    <h1 class="hero-title"><span>Jenny</span>CRAFT</h1>
+    <p class="hero-sub">// A sexual minecraft mod with many options for love👀</p>
+    <p class="hero-desc">Find, Flirt, and Fuck Jenny and other charactes in the Jenny M     od for Minecraft Java Edition</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">Unknown?</span>
+        <span class="stat-label">Downloads</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5.0★</span>
+        <span class="stat-label">Rating</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">v1.0</span>
+        <span class="stat-label">Latest</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#download" class="btn-hero-download">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Now
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-header">
+      <div class="section-tag">// mod_features.json</div>
+      <h2 class="section-title">What's Inside</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🍆</span>
+        <div class="feature-title">Unique Characters!</div>
+        <p class="feature-desc">Upwards of 20+ unique characters to fuck across the world!</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏗️</span>
+        <div class="feature-title">Structures</div>
+        <p class="feature-desc">Various structures that contain loot, new mobs, and character to fuck!</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🌐</span>
+        <div class="feature-title">Multiplayer Ready</div>
+        <p class="feature-desc">Fully server-compatible. Host servers with friends to play and fuck chracters together!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <div class="section-header">
+      <div class="section-tag">// releases/</div>
+      <h2 class="section-title">Download</h2>
+    </div>
+
+    <div class="download-grid">
+
+      <!-- Latest Stable -->
+      <div class="download-card featured">
+        <span class="card-tag tag-latest">✦ Latest Stable</span>
+        <div class="card-name">Jenny Mod - CurseForge<br>1.0.0</div>
+        <div class="card-version">for Minecraft 1.21.4</div>
+        <div class="card-meta">
+          <span class="meta-item"><span class="meta-icon">📦</span> 43.7 MB</span>
+          <span class="meta-item"><span class="meta-icon">🕒</span> Apr 22, 2026</span>
+          <span class="meta-item"><span class="meta-icon">🔧</span> Forge </span>
+        </div>
+        <p class="card-desc">Full release with all features, characters and structures!</p>
+        <div class="card-changelog">
+          <div class="changelog-title">Changelog</div>
+          <ul class="changelog-list">
+            <li>+ Uploaded Jenny Mod</li>
+          </ul>
+        </div>
+        <button class="btn-download" id="dl-stable" onclick="startDownload(this, './jenny.zip', 'jenny.zip')">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download v1.0.0</span>
+        </button>
+        <div class="progress-wrap" id="prog-stable"><div class="progress-bar"></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section id="requirements">
+    <div class="section-header">
+      <div class="section-tag">// system_requirements</div>
+      <h2 class="section-title">Requirements</h2>
+    </div>
+    <div class="req-grid">
+      <div class="req-item">
+        <span>☕</span>
+        <span class="req-label">Java</span>
+        <span class="req-value">17+</span>
+      </div>
+      <div class="req-item">
+        <span>🎮</span>
+        <span class="req-label">Minecraft</span>
+        <span class="req-value">1.12.2</span>
+      </div>
+      <div class="req-item">
+        <span>🔧</span>
+        <span class="req-label">Mod Loader</span>
+        <span class="req-value">Forge</span>
+      </div>
+      <div class="req-item">
+        <span>💾</span>
+        <span class="req-label">RAM (min)</span>
+        <span class="req-value">8 GB</span>
+      </div>
+      <div class="req-item">
+        <span>💾</span>
+        <span class="req-label">RAM (rec)</span>
+        <span class="req-value">16 GB</span>
+      </div>
+      <div class="req-item">
+        <span>🛠️</span>
+        <span class="req-label">Software</span>
+        <span class="req-value">CurseForge</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">❤️ Jenny Mod ❤️</div>
+    <div class="footer-note">Not affiliated with Mojang Studios or Microsoft.</div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">⬇ Download started!</div>
+
+  </div><!-- /site-content -->
+
+  <script>
+    // ─── AGE GATE ───
+    document.body.classList.add('gated');
+
+    function ageVerify(isOver18) {
+      if (!isOver18) {
+        // Redirect underage users
+        window.location.replace('https://www.google.com');
+        return;
+      }
+      // Animate gate out and reveal site
+      const gate = document.getElementById('age-gate');
+      gate.classList.add('hiding');
+      gate.addEventListener('animationend', () => {
+        gate.remove();
+        document.body.classList.remove('gated');
+      }, { once: true });
+    }
+  </script>
+
+  <script>
+    function startDownload(btn, filePath, filename) {
+      const btnId = btn.id;
+      const progWrapId = 'prog-' + btnId.split('-')[1];
+      const progWrap = document.getElementById(progWrapId);
+      const bar = progWrap.querySelector('.progress-bar');
+
+      // Show progress bar
+      progWrap.classList.add('active');
+      btn.classList.add('loading');
+      btn.querySelector('span').textContent = 'Preparing...';
+
+      // Simulate download progress animation
+      let pct = 0;
+      const interval = setInterval(() => {
+        pct += Math.random() * 12 + 4;
+        if (pct >= 100) {
+          pct = 100;
+          clearInterval(interval);
+          bar.style.width = '100%';
+
+          // Trigger actual file download
+          triggerDownload(filePath, filename);
+
+          // Update button
+          btn.classList.remove('loading');
+          btn.classList.add('done');
+          btn.querySelector('span').textContent = '✓ Download Complete';
+          btn.querySelector('svg').innerHTML = '<polyline points="20 6 9 17 4 12" stroke-width="2.5"/>';
+
+          // Show toast
+          showToast('⬇ ' + filename + ' downloading...');
+
+          // Reset after 4s
+          setTimeout(() => {
+            btn.classList.remove('done');
+            btn.querySelector('span').textContent = 'Download ' + (filename.includes('beta') ? 'Beta' : filename.includes('legacy') ? 'Legacy' : 'v3.1.0');
+            btn.querySelector('svg').innerHTML = '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>';
+            bar.style.width = '0%';
+            progWrap.classList.remove('active');
+          }, 4000);
+        } else {
+          bar.style.width = pct + '%';
+          btn.querySelector('span').textContent = 'Downloading... ' + Math.floor(pct) + '%';
+        }
+      }, 120);
+    }
+
+    function triggerDownload(filePath, filename) {
+      const a = document.createElement('a');
+      a.href = filePath;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // Animate stats on load
+    document.querySelectorAll('.stat-num').forEach(el => {
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.8s';
+        el.style.opacity = 1;
+      }, 600);
+    });
+  </script>
+</body>
+</html>
